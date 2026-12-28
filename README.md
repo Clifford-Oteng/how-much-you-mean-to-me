@@ -1,6 +1,6 @@
 # How Much You Mean to Me
 
-A small, responsive one-page website for expressing appreciation and love.
+A small, responsive one-page appreciation website for Hope P Sergeant.
 
 ## Preview
 
