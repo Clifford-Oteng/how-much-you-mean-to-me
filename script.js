@@ -24,8 +24,36 @@ revealTargets.forEach((target, index) => {
 const motionAllowed =
   window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
 const finePointer = window.matchMedia("(pointer: fine)").matches;
-const magneticButton = document.querySelector(".button");
+const magneticButton = document.querySelector(".hero .button");
 const petalRain = document.querySelector(".petal-rain");
+const consentGate = document.querySelector("#consent-gate");
+const appContent = document.querySelector("#app-content");
+const acceptTerms = document.querySelector("#accept-terms");
+const declineTerms = document.querySelector("#decline-terms");
+const consentResponse = document.querySelector("#consent-response");
+const returnToInvitation = document.querySelector("#return-to-invitation");
+
+acceptTerms.addEventListener("click", () => {
+  consentGate.hidden = true;
+  appContent.hidden = false;
+  document.querySelector(".hero h1").focus();
+});
+
+declineTerms.addEventListener("click", () => {
+  consentResponse.textContent =
+    "No worries. The page will stay locked, and you can close it whenever you like.";
+  consentResponse.hidden = false;
+  declineTerms.hidden = true;
+  returnToInvitation.hidden = false;
+  consentResponse.focus();
+});
+
+returnToInvitation.addEventListener("click", () => {
+  consentResponse.hidden = true;
+  declineTerms.hidden = false;
+  returnToInvitation.hidden = true;
+  declineTerms.focus();
+});
 
 if (motionAllowed && petalRain) {
   const petalCount = window.matchMedia("(max-width: 600px)").matches ? 12 : 20;

@@ -23,6 +23,108 @@ body {
   font-family: Georgia, "Times New Roman", serif;
 }
 
+.consent-gate {
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  place-items: center;
+  padding: 28px 18px;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(255, 250, 242, 0.3), transparent 28%),
+    var(--pink);
+}
+
+.consent-card {
+  width: min(100%, 620px);
+  padding: clamp(32px, 7vw, 68px);
+  text-align: center;
+  background: var(--paper);
+  border: 1px solid rgba(74, 37, 42, 0.16);
+  border-radius: 6px;
+  box-shadow: 0 24px 70px rgba(74, 37, 42, 0.12);
+}
+
+.consent-card .eyebrow {
+  margin-bottom: 20px;
+}
+
+.consent-card h1 {
+  margin: 0;
+  font-size: clamp(42px, 8vw, 68px);
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+}
+
+.consent-card__terms {
+  max-width: 430px;
+  margin: 26px auto 30px;
+  font-size: clamp(18px, 4vw, 22px);
+  line-height: 1.55;
+}
+
+.consent-card__note {
+  max-width: 390px;
+  margin: -12px auto 28px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.consent-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.consent-card__actions .button {
+  justify-content: center;
+  min-width: 140px;
+  background: var(--ink);
+  color: var(--paper);
+  cursor: pointer;
+}
+
+.consent-card__actions .button:hover {
+  background: var(--red);
+}
+
+.consent-card__decline,
+.consent-card__back {
+  min-height: 54px;
+  padding: 12px 18px;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid rgba(74, 37, 42, 0.45);
+  border-radius: 999px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.consent-card__decline:hover,
+.consent-card__back:hover {
+  background: var(--cream);
+}
+
+.consent-card__response {
+  margin: 26px 0 0;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.consent-card__back {
+  margin-top: 20px;
+}
+
+.consent-card :focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 4px;
+}
+
 .grain {
   position: fixed;
   inset: 0;
@@ -222,6 +324,7 @@ body {
   padding: 17px 22px;
   transition: color 180ms ease, background 180ms ease, transform 180ms ease;
   will-change: transform;
+  cursor: pointer;
 }
 
 .button:hover {
@@ -574,6 +677,16 @@ footer span {
 }
 
 @media (max-width: 600px) {
+  .consent-card__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .consent-card__actions .button,
+  .consent-card__decline {
+    width: 100%;
+  }
+
   .nav,
   .hero__content {
     width: min(100% - 36px, 1120px);

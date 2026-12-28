@@ -16,10 +16,52 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div class="grain" aria-hidden="true"></div>
-    <div class="petal-rain" aria-hidden="true"></div>
+    <section
+      class="consent-gate"
+      id="consent-gate"
+      aria-labelledby="consent-title"
+    >
+      <div class="consent-card">
+        <p class="eyebrow">A little love note before you enter</p>
+        <h1 id="consent-title">An invitation for Hope</h1>
+        <p class="consent-card__terms">
+          If you accept me, C O K, as your one and only love, H P S, press
+          Accept.
+        </p>
+        <p class="consent-card__note">
+          This is just a personal invitation, not a contract. There is no
+          pressure, and you can say no.
+        </p>
+        <div class="consent-card__actions">
+          <button class="button" id="accept-terms" type="button">Accept</button>
+          <button class="consent-card__decline" id="decline-terms" type="button">
+            I do not accept
+          </button>
+        </div>
+        <p
+          class="consent-card__response"
+          id="consent-response"
+          role="status"
+          aria-live="polite"
+          tabindex="-1"
+          hidden
+        ></p>
+        <button
+          class="consent-card__back"
+          id="return-to-invitation"
+          type="button"
+          hidden
+        >
+          Return to the invitation
+        </button>
+      </div>
+    </section>
 
-    <header class="hero" id="top">
+    <div class="app-content" id="app-content" hidden>
+      <div class="grain" aria-hidden="true"></div>
+      <div class="petal-rain" aria-hidden="true"></div>
+
+      <header class="hero" id="top">
       <nav class="nav" aria-label="Main navigation">
         <a class="nav__mark" href="#top" aria-label="Home">
           <span>♥</span>
@@ -29,7 +71,7 @@
 
       <div class="hero__content">
         <p class="eyebrow">For Hope P Sergeant</p>
-        <h1>
+        <h1 tabindex="-1">
           Hope, you mean
           <span>the whole world to me.</span>
         </h1>
@@ -60,9 +102,9 @@
           <span class="flower__center"></span>
         </div>
       </div>
-    </header>
+      </header>
 
-    <main>
+      <main>
       <section class="letter" id="reasons">
         <div class="letter__heading">
           <p class="eyebrow">A few things I love</p>
@@ -121,11 +163,12 @@
           <p>With all my love,<br /><strong>Clifford</strong></p>
         </div>
       </section>
-    </main>
+      </main>
 
-    <footer>
-      <p>Made with all my love <span aria-hidden="true">♥</span></p>
-    </footer>
+      <footer>
+        <p>Made with all my love <span aria-hidden="true">♥</span></p>
+      </footer>
+    </div>
 
     <script src="script.js"></script>
   </body>
