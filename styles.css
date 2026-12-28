@@ -32,6 +32,56 @@ body {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
 }
 
+.petal-rain {
+  position: fixed;
+  z-index: 15;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.rose-petal {
+  position: absolute;
+  top: -32px;
+  left: var(--petal-left);
+  width: var(--petal-size);
+  height: calc(var(--petal-size) * 1.45);
+  border-radius: 80% 0 80% 0;
+  background: linear-gradient(145deg, #f8c0c7 5%, #df7585 60%, #bd4d61);
+  opacity: 0;
+  animation: petal-fall var(--petal-duration) var(--petal-delay) linear infinite;
+  will-change: transform, opacity;
+}
+
+.rose-petal:nth-child(3n + 2) {
+  background: linear-gradient(145deg, #ffe0df 5%, #ed9ba4 60%, #cf5e70);
+}
+
+.rose-petal:nth-child(3n) {
+  background: linear-gradient(145deg, #f3a5b1 5%, #cb5a6c 65%, #a94055);
+}
+
+@keyframes petal-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -4vh, 0) rotate(0deg);
+  }
+  10% {
+    opacity: var(--petal-opacity);
+  }
+  50% {
+    transform: translate3d(var(--petal-drift), 50vh, 0) rotate(360deg);
+  }
+  90% {
+    opacity: var(--petal-opacity);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--petal-drift) * -0.5), 108vh, 0)
+      rotate(720deg);
+  }
+}
+
 .hero {
   position: relative;
   min-height: 92vh;
@@ -96,6 +146,11 @@ body {
   font-weight: 700;
   letter-spacing: 0.22em;
   text-transform: uppercase;
+}
+
+.hero__content > .eyebrow {
+  font-size: 15px;
+  letter-spacing: 0.16em;
 }
 
 .hero h1 {
@@ -541,6 +596,10 @@ footer span {
     font-size: 17px;
   }
 
+  .hero__content > .eyebrow {
+    font-size: 12px;
+  }
+
   .hero__art {
     right: -145px;
     bottom: -100px;
@@ -583,6 +642,7 @@ footer span {
   }
 
   .flower,
+  .rose-petal,
   .hero__content,
   .hero__art,
   .reveal {

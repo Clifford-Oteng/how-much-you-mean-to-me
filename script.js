@@ -25,6 +25,25 @@ const motionAllowed =
   window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
 const finePointer = window.matchMedia("(pointer: fine)").matches;
 const magneticButton = document.querySelector(".button");
+const petalRain = document.querySelector(".petal-rain");
+
+if (motionAllowed && petalRain) {
+  const petalCount = window.matchMedia("(max-width: 600px)").matches ? 12 : 20;
+
+  for (let index = 0; index < petalCount; index += 1) {
+    const petal = document.createElement("span");
+    const duration = 11 + Math.random() * 10;
+
+    petal.className = "rose-petal";
+    petal.style.setProperty("--petal-left", `${Math.random() * 100}%`);
+    petal.style.setProperty("--petal-size", `${9 + Math.random() * 11}px`);
+    petal.style.setProperty("--petal-duration", `${duration}s`);
+    petal.style.setProperty("--petal-delay", `${-Math.random() * duration}s`);
+    petal.style.setProperty("--petal-drift", `${-70 + Math.random() * 140}px`);
+    petal.style.setProperty("--petal-opacity", `${0.45 + Math.random() * 0.3}`);
+    petalRain.append(petal);
+  }
+}
 
 if (motionAllowed && finePointer && magneticButton) {
   magneticButton.addEventListener("pointermove", (event) => {
