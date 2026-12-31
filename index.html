@@ -66,7 +66,12 @@
         <a class="nav__mark" href="#top" aria-label="Home">
           <span>♥</span>
         </a>
-        <a class="nav__link" href="#reasons">Why you</a>
+        <div class="nav__links">
+          <a class="nav__link" href="#reasons">Why you</a>
+          <button class="nav__link nav__link--button" id="open-new-year" type="button">
+            New Year wishes
+          </button>
+        </div>
       </nav>
 
       <div class="hero__content">
@@ -168,6 +173,38 @@
       <footer>
         <p>Made with all my love <span aria-hidden="true">♥</span></p>
       </footer>
+
+      <dialog class="new-year-dialog" id="new-year-dialog" aria-labelledby="new-year-title">
+        <div class="new-year-celebration" aria-hidden="true"></div>
+        <section class="new-year-card">
+          <button
+            class="new-year-close"
+            id="close-new-year"
+            type="button"
+            aria-label="Close New Year wishes"
+            autofocus
+          >
+            ×
+          </button>
+          <p class="eyebrow">A wish for every new year</p>
+          <h2 id="new-year-title">Happy New Year, my love!</h2>
+          <div class="new-year-message">
+            <p class="new-year-message__language">Sekgalagadi</p>
+            <p class="new-year-message__text">
+              Ngwaga o mosa motjho wame, ere he pega ngwaga o hago bate ntse he
+              labala go leboga morimo go he sereletsa kga jwalo kere ngwaga o
+              mosa ke go ratja ke sha ikhutshe
+            </p>
+          </div>
+          <div class="new-year-message">
+            <p class="new-year-message__language">English</p>
+            <p class="new-year-message__text" lang="en">
+              Happy new year my love, as we go to the new year lets not forget
+              to thank God for protecting as to that my love for you is infinite
+            </p>
+          </div>
+        </section>
+      </dialog>
     </div>
 
     <script src="script.js"></script>

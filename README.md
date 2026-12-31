@@ -2,6 +2,9 @@
 
 A small, responsive one-page appreciation website for Hope P Sergeant.
 
+The bilingual New Year greeting appears automatically from December 31 through
+January 2, and can also be opened from the “New Year wishes” link.
+
 ## Preview
 
 Open `index.html` in a browser, or start a local server:

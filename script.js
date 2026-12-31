@@ -32,11 +32,100 @@ const acceptTerms = document.querySelector("#accept-terms");
 const declineTerms = document.querySelector("#decline-terms");
 const consentResponse = document.querySelector("#consent-response");
 const returnToInvitation = document.querySelector("#return-to-invitation");
+const newYearDialog = document.querySelector("#new-year-dialog");
+const openNewYear = document.querySelector("#open-new-year");
+const closeNewYear = document.querySelector("#close-new-year");
+const newYearCelebration = document.querySelector(".new-year-celebration");
+let activeGreetingYear = null;
+let newYearOpener = null;
+
+function getNewYearGreetingYear(date = new Date()) {
+  const month = date.getMonth();
+  const day = date.getDate();
+
+  if (month === 11 && day === 31) {
+    return date.getFullYear() + 1;
+  }
+
+  if (month === 0 && day <= 2) {
+    return date.getFullYear();
+  }
+
+  return null;
+}
+
+function createNewYearCelebration() {
+  newYearCelebration.replaceChildren();
+
+  if (!motionAllowed) {
+    return;
+  }
+
+  const fireworkColors = ["#edca73", "#f2a9b7", "#fffaf2", "#de7779"];
+  fireworkColors.forEach((color, index) => {
+    const firework = document.createElement("span");
+    firework.className = "firework";
+    firework.style.setProperty("--firework-left", `${14 + index * 24}%`);
+    firework.style.setProperty(
+      "--firework-top",
+      `${20 + (index % 2) * 22}%`,
+    );
+    firework.style.setProperty("--firework-color", color);
+    firework.style.setProperty("--firework-delay", `${index * 350}ms`);
+    newYearCelebration.append(firework);
+  });
+
+  const confettiCount = window.matchMedia("(max-width: 600px)").matches
+    ? 24
+    : 42;
+  const confettiColors = ["#edca73", "#f2a9b7", "#fffaf2", "#de7779", "#b94b55"];
+
+  for (let index = 0; index < confettiCount; index += 1) {
+    const piece = document.createElement("span");
+    piece.className = "confetti";
+    piece.style.setProperty("--confetti-left", `${Math.random() * 100}%`);
+    piece.style.setProperty("--confetti-size", `${5 + Math.random() * 6}px`);
+    piece.style.setProperty(
+      "--confetti-color",
+      confettiColors[index % confettiColors.length],
+    );
+    piece.style.setProperty(
+      "--confetti-duration",
+      `${3.2 + Math.random() * 2.2}s`,
+    );
+    piece.style.setProperty("--confetti-delay", `${Math.random() * 1.2}s`);
+    piece.style.setProperty(
+      "--confetti-drift",
+      `${-90 + Math.random() * 180}px`,
+    );
+    newYearCelebration.append(piece);
+  }
+}
+
+function openNewYearGreeting({ automatic = false } = {}) {
+  if (newYearDialog.open) {
+    return;
+  }
+
+  activeGreetingYear = automatic ? getNewYearGreetingYear() : null;
+  newYearOpener = automatic ? null : openNewYear;
+  createNewYearCelebration();
+  newYearDialog.showModal();
+}
 
 acceptTerms.addEventListener("click", () => {
   consentGate.hidden = true;
   appContent.hidden = false;
   document.querySelector(".hero h1").focus();
+
+  const greetingYear = getNewYearGreetingYear();
+  if (
+    greetingYear !== null &&
+    sessionStorage.getItem(`new-year-greeting-dismissed-${greetingYear}`) !==
+      "true"
+  ) {
+    openNewYearGreeting({ automatic: true });
+  }
 });
 
 declineTerms.addEventListener("click", () => {
@@ -53,6 +142,24 @@ returnToInvitation.addEventListener("click", () => {
   declineTerms.hidden = false;
   returnToInvitation.hidden = true;
   declineTerms.focus();
+});
+
+openNewYear.addEventListener("click", () => openNewYearGreeting());
+closeNewYear.addEventListener("click", () => newYearDialog.close());
+
+newYearDialog.addEventListener("close", () => {
+  if (activeGreetingYear !== null) {
+    sessionStorage.setItem(
+      `new-year-greeting-dismissed-${activeGreetingYear}`,
+      "true",
+    );
+  }
+
+  activeGreetingYear = null;
+  const focusTarget =
+    newYearOpener && !newYearOpener.hidden ? newYearOpener : openNewYear;
+  newYearOpener = null;
+  focusTarget.focus();
 });
 
 if (motionAllowed && petalRain) {
