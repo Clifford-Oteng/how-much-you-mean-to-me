@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f3a6b5" />
+    <title>Your Thoughts | How Much You Mean to Me</title>
+    <meta
+      name="description"
+      content="A gentle space for Hope to share what she needs and what matters to her."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='50' x='7' font-size='52'%3E%E2%99%A5%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="feedback.js" defer></script>
+  </head>
+  <body class="feedback-page">
+    <header class="feedback-topbar">
+      <a class="nav__mark" href="index.html" aria-label="Back to the love page">
+        <span aria-hidden="true">♥</span>
+      </a>
+      <a class="nav__link" href="index.html">Back to the love page</a>
+    </header>
+
+    <main class="feedback-main">
+      <section class="feedback-card" aria-labelledby="feedback-title">
+        <p class="eyebrow">A space just for you</p>
+        <h1 id="feedback-title">Tell me what you need</h1>
+        <p class="feedback-intro">
+          I want to listen and understand. Share anything you would like me to
+          do, change, or know. Your note will open as an email draft for you to
+          review before sending.
+        </p>
+
+        <form class="feedback-form" id="feedback-form">
+          <label for="feedback-name">Your name <span>(optional)</span></label>
+          <input
+            id="feedback-name"
+            name="name"
+            type="text"
+            autocomplete="name"
+            placeholder="Hope"
+          />
+
+          <label for="feedback-message">What would you like me to do?</label>
+          <textarea
+            id="feedback-message"
+            name="message"
+            rows="7"
+            required
+            placeholder="Tell me what is on your mind..."
+          ></textarea>
+
+          <button class="button feedback-submit" type="submit">
+            Prepare my message
+          </button>
+        </form>
+
+        <p class="feedback-status" id="feedback-status" role="status" hidden></p>
+        <a
+          class="feedback-email-link"
+          id="feedback-email-link"
+          href="#"
+          hidden
+        >
+          Open the email draft
+        </a>
+      </section>
+    </main>
+
+    <footer>
+      <p>Made with all my love <span aria-hidden="true">♥</span></p>
+    </footer>
+  </body>
+</html>

@@ -61,17 +61,27 @@ function createNewYearCelebration() {
     return;
   }
 
-  const fireworkColors = ["#edca73", "#f2a9b7", "#fffaf2", "#de7779"];
+  const fireworkColors = [
+    "#edca73",
+    "#f2a9b7",
+    "#fffaf2",
+    "#de7779",
+    "#c3e6cf",
+    "#b9d8ff",
+  ];
   fireworkColors.forEach((color, index) => {
     const firework = document.createElement("span");
     firework.className = "firework";
-    firework.style.setProperty("--firework-left", `${14 + index * 24}%`);
+    firework.style.setProperty(
+      "--firework-left",
+      `${10 + Math.random() * 80}%`,
+    );
     firework.style.setProperty(
       "--firework-top",
-      `${20 + (index % 2) * 22}%`,
+      `${12 + Math.random() * 68}%`,
     );
     firework.style.setProperty("--firework-color", color);
-    firework.style.setProperty("--firework-delay", `${index * 350}ms`);
+    firework.style.setProperty("--firework-delay", `${index * 280}ms`);
     newYearCelebration.append(firework);
   });
 
@@ -93,7 +103,7 @@ function createNewYearCelebration() {
       "--confetti-duration",
       `${3.2 + Math.random() * 2.2}s`,
     );
-    piece.style.setProperty("--confetti-delay", `${Math.random() * 1.2}s`);
+    piece.style.setProperty("--confetti-delay", `${Math.random() * 2.5}s`);
     piece.style.setProperty(
       "--confetti-drift",
       `${-90 + Math.random() * 180}px`,

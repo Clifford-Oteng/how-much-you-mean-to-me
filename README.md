@@ -3,7 +3,11 @@
 A small, responsive one-page appreciation website for Hope P Sergeant.
 
 The bilingual New Year greeting appears automatically from December 31 through
-January 2, and can also be opened from the “New Year wishes” link.
+January 2, and can also be opened from the “New Year wishes” link. Its fireworks
+and confetti continue until the greeting is closed.
+
+The “Your thoughts” page lets Hope write a message and prepare an email draft to
+Clifford. Sending the message requires her to confirm it in her email app.
 
 ## Preview
 

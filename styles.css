@@ -236,7 +236,7 @@ body {
 .nav__links {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 18px;
 }
 
 .nav__link--button {
@@ -643,6 +643,126 @@ footer span {
   margin-left: 6px;
 }
 
+.feedback-page {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  background: var(--pink);
+}
+
+.feedback-topbar {
+  display: flex;
+  width: min(1120px, calc(100% - 48px));
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 auto;
+  padding: 24px 0;
+}
+
+.feedback-topbar .nav__link {
+  text-decoration: none;
+}
+
+.feedback-main {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  padding: 48px 24px 72px;
+}
+
+.feedback-card {
+  width: min(100%, 680px);
+  padding: clamp(32px, 7vw, 68px);
+  background: var(--paper);
+  border: 1px solid rgba(74, 37, 42, 0.16);
+  border-radius: 6px;
+  box-shadow: 0 24px 70px rgba(74, 37, 42, 0.12);
+}
+
+.feedback-card h1 {
+  margin: 0;
+  font-size: clamp(46px, 8vw, 76px);
+  font-weight: 400;
+  letter-spacing: -0.06em;
+  line-height: 0.95;
+}
+
+.feedback-intro {
+  margin: 24px 0 32px;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.feedback-form {
+  display: grid;
+  gap: 12px;
+}
+
+.feedback-form label {
+  margin-top: 8px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.feedback-form label span {
+  font-weight: 400;
+}
+
+.feedback-form input,
+.feedback-form textarea {
+  width: 100%;
+  padding: 14px 15px;
+  color: var(--ink);
+  background: #fffdf9;
+  border: 1px solid rgba(74, 37, 42, 0.32);
+  border-radius: 4px;
+  font: inherit;
+  font-size: 16px;
+}
+
+.feedback-form textarea {
+  min-height: 160px;
+  resize: vertical;
+}
+
+.feedback-form input:focus-visible,
+.feedback-form textarea:focus-visible,
+.feedback-page a:focus-visible,
+.feedback-page button:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+}
+
+.feedback-submit {
+  justify-content: center;
+  justify-self: start;
+  margin-top: 12px;
+  background: var(--ink);
+  color: var(--paper);
+  cursor: pointer;
+}
+
+.feedback-submit:hover {
+  background: var(--red);
+}
+
+.feedback-status {
+  margin: 20px 0 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.feedback-email-link {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--red);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+}
+
 .new-year-dialog {
   position: fixed;
   width: min(100%, 760px);
@@ -770,7 +890,7 @@ footer span {
     -32px 32px 0 -2px currentColor,
     32px -32px 0 -2px currentColor,
     -32px -32px 0 -2px currentColor;
-  animation: firework-pop 1.5s ease-out var(--firework-delay) both;
+  animation: firework-pop 1.8s ease-out var(--firework-delay) infinite;
 }
 
 .firework::before,
@@ -828,7 +948,7 @@ footer span {
   background: var(--confetti-color);
   border-radius: 2px;
   animation: confetti-fall var(--confetti-duration) linear var(--confetti-delay)
-    both;
+    infinite;
   will-change: transform, opacity;
 }
 
@@ -914,12 +1034,12 @@ footer span {
   }
 
   .nav__links {
-    gap: 14px;
+    gap: 10px;
   }
 
   .nav__link {
-    font-size: 10px;
-    letter-spacing: 0.1em;
+    font-size: 9px;
+    letter-spacing: 0.06em;
   }
 
   .new-year-dialog {
@@ -932,6 +1052,22 @@ footer span {
 
   .new-year-card h2 {
     font-size: 42px;
+  }
+
+  .feedback-topbar {
+    width: calc(100% - 36px);
+  }
+
+  .feedback-main {
+    padding: 48px 18px;
+  }
+
+  .feedback-card {
+    padding: 34px 22px;
+  }
+
+  .feedback-submit {
+    justify-self: stretch;
   }
 
   .hero {
@@ -1006,5 +1142,10 @@ footer span {
   .reveal {
     animation: none;
     transition: none;
+  }
+
+  .firework,
+  .confetti {
+    display: none;
   }
 }
